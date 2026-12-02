@@ -1,0 +1,6 @@
+2026-11-30 16:49:11,181 [INFO] Activator:177 - 
+
+
+2026-11-30 16:49:11,186 [INFO] Activator:178 - !SESSION log4j initialized
+2026-11-30 16:49:15,108 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
+2026-11-30 16:49:31,373 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
