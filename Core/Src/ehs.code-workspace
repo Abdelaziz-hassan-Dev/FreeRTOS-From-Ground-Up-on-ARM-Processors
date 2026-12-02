@@ -1,0 +1,10 @@
+{
+	"folders": [
+		{
+			"path": "C:/Users/220502465/ehs"
+		}
+	],
+	"settings": {
+		"stm32cube-ide-clangd.path": "cube"
+	}
+}
