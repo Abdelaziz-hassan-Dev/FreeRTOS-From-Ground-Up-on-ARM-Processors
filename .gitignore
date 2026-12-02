@@ -1,0 +1,27 @@
+# STM32CubeIDE build output
+/Debug/
+/Release/
+
+# Compiler and linker output
+*.o
+*.a
+*.elf
+*.hex
+*.bin
+*.map
+*.list
+*.d
+*.su
+*.cyclo
+
+# Debugger and temporary files
+*.launch
+*.tmp
+*.bak
+*.swp
+*~
+
+# macOS / Windows file manager metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
