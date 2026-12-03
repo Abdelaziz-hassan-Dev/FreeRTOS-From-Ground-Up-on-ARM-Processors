@@ -72,6 +72,7 @@ static void MX_USART2_UART_Init(void);
 
 //int msg[1] = {"H"};
 char msg[1] = {'H'};
+void vBlueLedController(void *pvParameter);
 /**
   * @brief  The application entry point.
   * @retval int
@@ -84,16 +85,34 @@ int main(void)
   MX_GPIO_Init();
   MX_USART2_UART_Init();
   osKernelInitialize();
+
+
+  xTaskCreate(vBlueLedController,
+		     "Blue Led Controller",
+		      100,
+			  NULL,
+			  1,
+			  NULL);
+
   osKernelStart();
+  //vTaskStartScheduler();
 
   while (1)
   {
     /* USER CODE END WHILE */
 //	  HAL_UART_Transmit(&huart2, (uint8_t*)msg,1, 0xFFFF);
-	  printf("helo slop slander is ");
+//	  printf("helo slop slander is ");
     /* USER CODE BEGIN 3 */
   }
+
   /* USER CODE END 3 */
+}
+
+void vBlueLedController(void *pvParameter){
+	  while(1)
+	  {
+		  printf("are we kicking?");
+	  }
 }
 //int _io_putchar(int ch){
 //
