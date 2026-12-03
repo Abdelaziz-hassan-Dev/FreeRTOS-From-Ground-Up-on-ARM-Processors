@@ -73,6 +73,12 @@ static void MX_USART2_UART_Init(void);
 //int msg[1] = {"H"};
 char msg[1] = {'H'};
 void vBlueLedController(void *pvParameter);
+void vRedLedController(void *pvParameter);
+void vGreenLedController(void *pvParameter);
+
+typedef uint32_t taskprofiler;
+taskprofiler bluetaskprofiler, redtaskprofiler,greentaskprofiler;
+
 /**
   * @brief  The application entry point.
   * @retval int
@@ -94,6 +100,19 @@ int main(void)
 			  1,
 			  NULL);
 
+  xTaskCreate(vRedLedController,
+		     "Red Led Controller",
+		      100,
+			  NULL,
+			  1,
+			  NULL);
+
+  xTaskCreate(vGreenLedController,
+		     "Green Led Controller",
+		      100,
+			  NULL,
+			  1,
+			  NULL);
   osKernelStart();
   //vTaskStartScheduler();
 
@@ -111,7 +130,24 @@ int main(void)
 void vBlueLedController(void *pvParameter){
 	  while(1)
 	  {
-		  printf("are we kicking?");
+		  printf("are we kicking?Blue");
+		  bluetaskprofiler++;
+	  }
+}
+
+void vRedLedController(void *pvParameter){
+	  while(1)
+	  {
+		  printf("are we kicking?Red");
+		  redtaskprofiler++;
+	  }
+}
+
+void vGreenLedController(void *pvParameter){
+	  while(1)
+	  {
+		  printf("are we kicking?Green");
+		  greentaskprofiler++;
 	  }
 }
 //int _io_putchar(int ch){
